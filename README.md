@@ -1,41 +1,34 @@
-# 🛡️ Mini SOC — Zabbix & Firewall
+# Zabbix : voir quels équipements répondent
 
-## 🎯 Objectif
-Mettre en place un environnement de supervision sécurité pour surveiller
-les serveurs Linux et le pare-feu dans un contexte entreprise.
+**Un laboratoire de supervision pour suivre depuis une seule console des hôtes Linux et un pare-feu.** Le tableau d’hôtes permet de repérer les équipements déclarés et d’identifier ceux dont les données remontent.
 
-## 🏗️ Architecture
-- Zabbix Server (Debian 12)
-- Zabbix Agents (Linux)
-- Pare-feu (nftables)
-- Réseau virtualisé (VirtualBox / VMware)
+![Capture du laboratoire : vue des hôtes dans Zabbix](screens/dashboard.png)
 
-## ⚙️ Technologies utilisées
-- Zabbix 6.x
-- Debian 12
-- nftables / iptables
-- systemd / journald
-- Virtualisation
+*Capture de la console du laboratoire. Elle montre la vue des hôtes à un instant donné, pas un résultat de disponibilité à long terme.*
 
-## ✅ Réalisations
-- Installation et configuration du serveur Zabbix
-- Déploiement des agents
-- Création de triggers personnalisés
-- Configuration des alertes critiques
-- Mise en place de dashboards
-- Supervision du pare-feu
+## Ce que j’ai mis en pratique
 
-## 📸 Captures d’écran
-Voir le dossier `/screens` pour les preuves visuelles.
+| Composant | Rôle dans le laboratoire |
+|---|---|
+| Serveur Zabbix | Centraliser les données et afficher l’état des hôtes |
+| Agents Zabbix | Remonter les mesures des systèmes Linux |
+| Pare-feu | Limiter les flux au périmètre du laboratoire |
+| Déclencheurs | Faire remonter un changement d’état à examiner |
 
-## 📂 Configurations
-Voir le dossier `/configs` pour les fichiers de configuration.
+```mermaid
+flowchart LR
+    H["Hôtes du labo"] --> Z["Serveur Zabbix"]
+    Z --> D["Console de supervision"]
+    Z --> A["Déclencheurs et événements"]
+```
 
-## 📈 Résultats
-- Supervision en temps réel
-- Détection proactive des incidents
-- Amélioration de la disponibilité des services
+## Vérifier une installation de test
 
-## 👨‍💻 Auteur
-Wassim Ben Younes  
-AEC — Infrastructure informatique & cybersécurité
+1. Déployer le serveur et les agents en suivant la documentation adaptée à la version choisie. Les notes du dépôt correspondent à Debian 12 et à un montage Zabbix 6.4.
+2. Adapter les noms d’hôtes, les adresses et les règles de pare-feu au réseau privé. Remplacer les identifiants d’exemple et stocker les secrets localement.
+3. Associer un modèle à un hôte de test. Confirmer que des données récentes arrivent avant de conclure que l’agent est opérationnel.
+4. Documenter un événement de test, son heure et le retour à l’état normal. Une capture du tableau ne suffit pas à valider les notifications externes.
+
+[Capture plein format](screens/dashboard.png) · [Notes d’installation du laboratoire](install/INSTALL.md)
+
+**Périmètre :** revue du dépôt et de la capture. Aucun redéploiement ni nouvel essai de notification effectué.
